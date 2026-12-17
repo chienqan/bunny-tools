@@ -286,11 +286,11 @@ If you'd rather not give CI the account key, set `BUNNY_STORAGE_PASSWORD_<ZONE>`
 
 The server exposes 23 tools that mirror the CLI and accept names instead of ids:
 
-- **Deploy and purge:** `bunny.deploy`, `bunny.purge`
-- **Storage:** `bunny.storage_ls`, `bunny.storage_upload`, `bunny.storage_download`, `bunny.storage_rm`, `bunny.storage_zone_list`, `bunny.storage_zone_create`, `bunny.storage_zone_delete`
-- **CDN:** `bunny.cdn_list`, `bunny.cdn_create`, `bunny.cdn_delete`, `bunny.cdn_hostname_list`, `bunny.cdn_hostname_add`, `bunny.cdn_hostname_remove`, `bunny.domain_connect`
-- **DNS:** `bunny.dns_list`, `bunny.dns_record_add`, `bunny.dns_record_delete`
-- **Meta:** `bunny.whoami`, `bunny.init`, `bunny.manifest`, and `bunny.run` (run any CLI command)
+- **Deploy and purge:** `bunny_deploy`, `bunny_purge`
+- **Storage:** `bunny_storage_ls`, `bunny_storage_upload`, `bunny_storage_download`, `bunny_storage_rm`, `bunny_storage_zone_list`, `bunny_storage_zone_create`, `bunny_storage_zone_delete`
+- **CDN:** `bunny_cdn_list`, `bunny_cdn_create`, `bunny_cdn_delete`, `bunny_cdn_hostname_list`, `bunny_cdn_hostname_add`, `bunny_cdn_hostname_remove`, `bunny_domain_connect`
+- **DNS:** `bunny_dns_list`, `bunny_dns_record_add`, `bunny_dns_record_delete`
+- **Meta:** `bunny_whoami`, `bunny_init`, `bunny_manifest`, and `bunny_run` (run any CLI command)
 
 List tools return compact objects by default (DNS record types as names, pull zones as id/name/origin/hostnames); pass `full: true` for Bunny's raw objects.
 

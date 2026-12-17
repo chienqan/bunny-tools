@@ -120,25 +120,25 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
     expect(result.tools.length).toBeGreaterThanOrEqual(17);
     const names = result.tools.map((t) => t.name);
     // Spot-check a handful — full list locked down in unit tests.
-    expect(names).toContain('bunny.manifest');
-    expect(names).toContain('bunny.deploy');
-    expect(names).toContain('bunny.purge');
-    expect(names).toContain('bunny.storage_ls');
-    expect(names).toContain('bunny.storage_upload');
-    expect(names).toContain('bunny.storage_rm');
-    expect(names).toContain('bunny.storage_zone_list');
-    expect(names).toContain('bunny.storage_zone_create');
-    expect(names).toContain('bunny.storage_zone_delete');
-    expect(names).toContain('bunny.cdn_list');
-    expect(names).toContain('bunny.dns_list');
-    expect(names).toContain('bunny.dns_record_add');
-    expect(names).toContain('bunny.dns_record_delete');
+    expect(names).toContain('bunny_manifest');
+    expect(names).toContain('bunny_deploy');
+    expect(names).toContain('bunny_purge');
+    expect(names).toContain('bunny_storage_ls');
+    expect(names).toContain('bunny_storage_upload');
+    expect(names).toContain('bunny_storage_rm');
+    expect(names).toContain('bunny_storage_zone_list');
+    expect(names).toContain('bunny_storage_zone_create');
+    expect(names).toContain('bunny_storage_zone_delete');
+    expect(names).toContain('bunny_cdn_list');
+    expect(names).toContain('bunny_dns_list');
+    expect(names).toContain('bunny_dns_record_add');
+    expect(names).toContain('bunny_dns_record_delete');
     // rc.25 / rc.37: hostname tools (enable_ssl + force_ssl rolled into add).
-    expect(names).toContain('bunny.cdn_hostname_list');
-    expect(names).toContain('bunny.cdn_hostname_add');
-    expect(names).toContain('bunny.cdn_hostname_remove');
+    expect(names).toContain('bunny_cdn_hostname_list');
+    expect(names).toContain('bunny_cdn_hostname_add');
+    expect(names).toContain('bunny_cdn_hostname_remove');
     // rc.34: atomic Connect Domain.
-    expect(names).toContain('bunny.domain_connect');
+    expect(names).toContain('bunny_domain_connect');
     // rc.37: enable_ssl + force_ssl are GONE — rolled into add.
     expect(names.filter((n) => /enable_ssl|force_ssl/.test(n))).toEqual([]);
   });
@@ -148,9 +148,9 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
   // serialization regressions, not credential issues.
   // -----------------------------------------------------------------------
 
-  it('bunny.run executes whoami end-to-end', async () => {
+  it('bunny_run executes whoami end-to-end', async () => {
     const r = await mcp.client.callTool({
-      name: 'bunny.run',
+      name: 'bunny_run',
       arguments: { args: ['whoami'] },
     });
     const payload = unwrapJson<{ exitCode: number; stdout: string }>(
@@ -160,16 +160,16 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
     expect(payload.stdout).toMatch(/account/i);
   });
 
-  it('bunny.manifest returns the registry with ≥40 commands', async () => {
-    const r = await mcp.client.callTool({ name: 'bunny.manifest', arguments: {} });
+  it('bunny_manifest returns the registry with ≥40 commands', async () => {
+    const r = await mcp.client.callTool({ name: 'bunny_manifest', arguments: {} });
     const reg = unwrapJson<{ commands: Array<{ name: string }> }>(
       r as { content?: Array<{ type: string; text?: string }> },
     );
     expect(reg.commands.length).toBeGreaterThanOrEqual(40);
   });
 
-  it('bunny.storage_zone_list returns array including our test zone (passwords stripped)', async () => {
-    const r = await mcp.client.callTool({ name: 'bunny.storage_zone_list', arguments: {} });
+  it('bunny_storage_zone_list returns array including our test zone (passwords stripped)', async () => {
+    const r = await mcp.client.callTool({ name: 'bunny_storage_zone_list', arguments: {} });
     const zones = unwrapJson<Array<Record<string, unknown>>>(
       r as { content?: Array<{ type: string; text?: string }> },
     );
@@ -181,8 +181,8 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
     expect(mine).not.toHaveProperty('ReadOnlyPassword');
   });
 
-  it('bunny.cdn_list returns array including our test pull zone', async () => {
-    const r = await mcp.client.callTool({ name: 'bunny.cdn_list', arguments: {} });
+  it('bunny_cdn_list returns array including our test pull zone', async () => {
+    const r = await mcp.client.callTool({ name: 'bunny_cdn_list', arguments: {} });
     const zones = unwrapJson<Array<{ Id: number }>>(
       r as { content?: Array<{ type: string; text?: string }> },
     );
@@ -190,8 +190,8 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
     expect(zones.some((z) => z.Id === pullZoneId)).toBe(true);
   });
 
-  it('bunny.storage_ls without target lists zones (passwords stripped)', async () => {
-    const r = await mcp.client.callTool({ name: 'bunny.storage_ls', arguments: {} });
+  it('bunny_storage_ls without target lists zones (passwords stripped)', async () => {
+    const r = await mcp.client.callTool({ name: 'bunny_storage_ls', arguments: {} });
     const zones = unwrapJson<Array<Record<string, unknown>>>(
       r as { content?: Array<{ type: string; text?: string }> },
     );
@@ -201,8 +201,8 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
     expect(mine).not.toHaveProperty('ReadOnlyPassword');
   });
 
-  it('bunny.dns_list returns all zones when zone omitted', async () => {
-    const r = await mcp.client.callTool({ name: 'bunny.dns_list', arguments: {} });
+  it('bunny_dns_list returns all zones when zone omitted', async () => {
+    const r = await mcp.client.callTool({ name: 'bunny_dns_list', arguments: {} });
     const zones = unwrapJson<Array<{ Id: number; Domain: string; records: number }>>(
       r as { content?: Array<{ type: string; text?: string }> },
     );
@@ -210,9 +210,9 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
     expect(zones.some((z) => z.Id === dnsZoneId)).toBe(true);
   });
 
-  it('bunny.dns_list returns just records when zone given', async () => {
+  it('bunny_dns_list returns just records when zone given', async () => {
     const r = await mcp.client.callTool({
-      name: 'bunny.dns_list',
+      name: 'bunny_dns_list',
       arguments: { zone: dnsZoneId },
     });
     const records = unwrapJson<Array<{ Id: number }>>(
@@ -225,7 +225,7 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
   // Storage tools — exercise the storage:<zone> credential resolver.
   // -----------------------------------------------------------------------
 
-  it('bunny.storage_upload, storage_ls, storage_rm round-trip (password auto-fetched)', async () => {
+  it('bunny_storage_upload, storage_ls, storage_rm round-trip (password auto-fetched)', async () => {
     const tmp = await mkdtemp(join(tmpdir(), 'bt-mcp-storage-'));
     const localPath = join(tmp, 'mcp-test.txt');
     await writeFile(localPath, 'mcp-smoke');
@@ -233,7 +233,7 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
     try {
       // Upload
       const up = await mcp.client.callTool({
-        name: 'bunny.storage_upload',
+        name: 'bunny_storage_upload',
         arguments: { local: localPath, target: `${storageZoneName}/mcp-test.txt` },
       });
       // Surface the full response on error so failures are debuggable —
@@ -250,7 +250,7 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
 
       // List — confirm the file appears
       const list = await mcp.client.callTool({
-        name: 'bunny.storage_ls',
+        name: 'bunny_storage_ls',
         arguments: { target: storageZoneName },
       });
       const entries = unwrapJson<Array<{ path?: string; size?: number; isDirectory?: boolean }>>(
@@ -261,7 +261,7 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
 
       // Delete — tool returns `{deleted: <count>}` not `{ok}`
       const del = await mcp.client.callTool({
-        name: 'bunny.storage_rm',
+        name: 'bunny_storage_rm',
         arguments: { target: `${storageZoneName}/mcp-test.txt` },
       });
       const delRes = unwrapJson<{ deleted: number }>(
@@ -277,10 +277,10 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
   // Write tools with cleanup — round-trip create/delete through MCP.
   // -----------------------------------------------------------------------
 
-  it('bunny.storage_zone_create + bunny.storage_zone_delete (by name) round-trip', async () => {
+  it('bunny_storage_zone_create + bunny_storage_zone_delete (by name) round-trip', async () => {
     const name = uniqueId('mcp-zc');
     const created = await mcp.client.callTool({
-      name: 'bunny.storage_zone_create',
+      name: 'bunny_storage_zone_create',
       arguments: { name },
     });
     const zone = unwrapJson<{ Id: number; Name: string }>(
@@ -292,7 +292,7 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
     register('storage-zone', zone.Id, name);
 
     const deleted = await mcp.client.callTool({
-      name: 'bunny.storage_zone_delete',
+      name: 'bunny_storage_zone_delete',
       arguments: { zone: name },
     });
     const delRes = unwrapJson<{ ok: boolean }>(
@@ -301,9 +301,9 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
     expect(delRes.ok).toBe(true);
   });
 
-  it('bunny.dns_record_add + bunny.dns_record_delete round-trip', async () => {
+  it('bunny_dns_record_add + bunny_dns_record_delete round-trip', async () => {
     const set = await mcp.client.callTool({
-      name: 'bunny.dns_record_add',
+      name: 'bunny_dns_record_add',
       arguments: {
         zone: dnsZoneId,
         type: 'TXT',
@@ -318,7 +318,7 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
     expect(record.Value).toBe('smoke');
 
     const deleted = await mcp.client.callTool({
-      name: 'bunny.dns_record_delete',
+      name: 'bunny_dns_record_delete',
       arguments: { zone: dnsZoneId, recordId: record.Id },
     });
     const delRes = unwrapJson<{ ok: boolean }>(
@@ -333,9 +333,9 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
   // paths; no setup needed beyond a known CDN hostname.
   // -----------------------------------------------------------------------
 
-  it('bunny.purge accepts a CDN URL', async () => {
+  it('bunny_purge accepts a CDN URL', async () => {
     const r = await mcp.client.callTool({
-      name: 'bunny.purge',
+      name: 'bunny_purge',
       arguments: { urls: [KNOWN_PURGE_URL] },
     });
     const res = unwrapJson<{ ok: number; failed: unknown[] }>(
@@ -371,14 +371,14 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
     }
     return false;
   }
-  it('bunny.cdn_hostname_{list,add,remove} round-trip', async (ctx) => {
+  it('bunny_cdn_hostname_{list,add,remove} round-trip', async (ctx) => {
     if (skipIfNoDomain(ctx)) return;
     const e2eDomainEnv = process.env['BUNNY_E2E_DOMAIN']!;
     const host = `${suitePrefix()}-mcp-host.${e2eDomainEnv}`;
 
     const initial = unwrapJson<{ hostnames: string[] }>(
       (await mcp.client.callTool({
-        name: 'bunny.cdn_hostname_list',
+        name: 'bunny_cdn_hostname_list',
         arguments: { pullZone: pullZoneId },
       })) as { content?: Array<{ type: string; text?: string }> },
     );
@@ -390,7 +390,7 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
     // post-state in one read — no follow-up list call needed.
     const added = unwrapJson<{ ok: boolean; hostname: string; hostnames: string[] }>(
       (await mcp.client.callTool({
-        name: 'bunny.cdn_hostname_add',
+        name: 'bunny_cdn_hostname_add',
         arguments: { pullZone: pullZoneId, hostname: host },
       })) as { content?: Array<{ type: string; text?: string }> },
     );
@@ -402,7 +402,7 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
     // still contain exactly one entry for this host.
     const reAdded = unwrapJson<{ ok: boolean; hostnames: string[] }>(
       (await mcp.client.callTool({
-        name: 'bunny.cdn_hostname_add',
+        name: 'bunny_cdn_hostname_add',
         arguments: { pullZone: pullZoneId, hostname: host },
       })) as { content?: Array<{ type: string; text?: string }> },
     );
@@ -411,7 +411,7 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
 
     const removed = unwrapJson<{ ok: boolean; hostname: string; hostnames: string[] }>(
       (await mcp.client.callTool({
-        name: 'bunny.cdn_hostname_remove',
+        name: 'bunny_cdn_hostname_remove',
         arguments: { pullZone: pullZoneId, hostname: host },
       })) as { content?: Array<{ type: string; text?: string }> },
     );
@@ -433,7 +433,7 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
   // both BUNNY_E2E_DOMAIN + DNS_ZONE_ID uniformly. Runtime skip — see
   // skipIfNoDomain comment above.
   it(
-    'bunny.cdn_hostname_add provisions cert via DNS-01 in one call (rc.37)',
+    'bunny_cdn_hostname_add provisions cert via DNS-01 in one call (rc.37)',
     async (ctx) => {
       if (skipIfNoDomain(ctx)) return;
       const host = `${suitePrefix()}-cert.${process.env['BUNNY_E2E_DOMAIN']}`;
@@ -442,7 +442,7 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
       try {
         const result = unwrapJson<{ ok: boolean; hasCertificate?: boolean; forceSslSet?: boolean }>(
           (await mcp.client.callTool({
-            name: 'bunny.cdn_hostname_add',
+            name: 'bunny_cdn_hostname_add',
             arguments: { pullZone: pullZoneId, hostname: host },
           })) as { content?: Array<{ type: string; text?: string }> },
         );
@@ -452,7 +452,7 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
         // Either is acceptable; the assertion is the cert provisioned.
       } finally {
         await mcp.client.callTool({
-          name: 'bunny.cdn_hostname_remove',
+          name: 'bunny_cdn_hostname_remove',
           arguments: { pullZone: pullZoneId, hostname: host },
         });
       }
@@ -465,11 +465,11 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
   // envelope is well-formed (not a crash).
   // -----------------------------------------------------------------------
 
-  it('bunny.cdn_hostname_list returns isError envelope on missing required argument', async () => {
+  it('bunny_cdn_hostname_list returns isError envelope on missing required argument', async () => {
     // MCP encodes tool errors as `{isError: true, content: [{type:'text', text:'...'}]}`
     // rather than throwing. Test the protocol-level shape, not exception flow.
     const result = await mcp.client.callTool({
-      name: 'bunny.cdn_hostname_list',
+      name: 'bunny_cdn_hostname_list',
       arguments: {},
     });
     expect((result as { isError?: boolean }).isError).toBe(true);
@@ -479,7 +479,7 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
   });
 
   // -----------------------------------------------------------------------
-  // bunny.deploy and bunny.init are skipped here — deploy needs a full
+  // bunny_deploy and bunny_init are skipped here — deploy needs a full
   // bunny.json + tmpdir setup that overlaps with deploy.e2e.ts, and init
   // is interactive in spirit (the non-interactive form is exercised by
   // unit tests in test/core/init.test.ts). Re-add if the wrapper layer
@@ -492,7 +492,7 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
   // hostname + DNS record after the test.
   // -----------------------------------------------------------------------
   it(
-    'bunny.domain_connect provisions hostname + cert + DNS record atomically',
+    'bunny_domain_connect provisions hostname + cert + DNS record atomically',
     async (ctx) => {
       if (skipIfNoDomain(ctx)) return;
       const fqdn = `${suitePrefix()}-domain.${process.env['BUNNY_E2E_DOMAIN']}`;
@@ -505,7 +505,7 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
         dnsRecordId?: number;
       }>(
         (await mcp.client.callTool({
-          name: 'bunny.domain_connect',
+          name: 'bunny_domain_connect',
           arguments: {
             pullZone: pullZoneId,
             hostname: fqdn,
@@ -524,12 +524,12 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
       try {
         if (result.dnsRecordId) {
           await mcp.client.callTool({
-            name: 'bunny.dns_record_delete',
+            name: 'bunny_dns_record_delete',
             arguments: { zone: dnsZoneId, recordId: result.dnsRecordId },
           });
         }
         await mcp.client.callTool({
-          name: 'bunny.cdn_hostname_remove',
+          name: 'bunny_cdn_hostname_remove',
           arguments: { pullZone: pullZoneId, hostname: fqdn },
         });
       } catch {
@@ -539,8 +539,8 @@ describe.skipIf(!E2E_ENABLED)('e2e: MCP server', () => {
     120_000,
   );
 
-  it.skip('bunny.deploy (covered indirectly by deploy.e2e.ts via CLI)', () => {});
-  it.skip('bunny.init (interactive shape; non-interactive covered by unit)', () => {});
+  it.skip('bunny_deploy (covered indirectly by deploy.e2e.ts via CLI)', () => {});
+  it.skip('bunny_init (interactive shape; non-interactive covered by unit)', () => {});
 });
 
 // `KNOWN_PURGE_URL` reserved for future purge variants.

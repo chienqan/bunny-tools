@@ -91,7 +91,7 @@ function defaultHandcurated(): string {
     '',
     '## MCP usage',
     '',
-    '`bunny mcp` boots an MCP stdio server whose tools mirror the CLI (`bunny.storage_ls`, `bunny.cdn_hostname_add`, `bunny.dns_record_add`, ...) plus `bunny.run` as an escape hatch for any CLI invocation. Install for Claude Code with:',
+    '`bunny mcp` boots an MCP stdio server whose tools mirror the CLI (`bunny_storage_ls`, `bunny_cdn_hostname_add`, `bunny_dns_record_add`, ...) plus `bunny_run` as an escape hatch for any CLI invocation. Install for Claude Code with:',
     '',
     '```bash',
     'claude mcp add bunny-tools -- npx -y bunny-tools mcp',

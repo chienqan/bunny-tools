@@ -22,7 +22,7 @@ describe('render-help', () => {
     expect(json.status).toBe('active');
     expect(Array.isArray(json.flags)).toBe(true);
     expect(json.mcp).toEqual({
-      tool: 'bunny.manifest',
+      tool: 'bunny_manifest',
       description: expect.any(String),
     });
   });

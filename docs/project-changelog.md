@@ -4,6 +4,14 @@ All notable changes to bunny-tools are documented here. This changelog follows [
 
 ---
 
+## [0.2.6] - 2026-12-17
+
+### Fixed
+- **MCP tool names now match `^[a-zA-Z0-9_-]{1,64}$` (`bunny_*` instead of `bunny.*`).** Clients such as Google Antigravity reject dotted MCP tool names and disable all tools with null parameter schemas. Renamed all 23 tools to `bunny_deploy`, `bunny_purge`, `bunny_storage_ls`, ..., `bunny_run`, while keeping a `bunny.*` fallback alias in `CallTool` for legacy callers.
+- **Inlined JSON Schema `$ref` pointers in MCP `tools/list`.** Passed `$refStrategy: 'none'` to `zodToJsonSchema` so tools reusing shared Zod schemas (`bunny_domain_connect`, `bunny_dns_record_add`) emit self-contained schemas instead of `"$ref": "#/properties/..."`.
+
+---
+
 ## [0.2.5] - 2026-10-14
 
 ### Fixed

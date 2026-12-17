@@ -38,6 +38,28 @@ const RESOURCES = [
   },
 ];
 
+export function getToolDefinitions() {
+  return TOOLS.map((t) => ({
+    name: t.name,
+    description: t.description,
+    // Inline shared Zod schemas (e.g. Ref) so MCP clients that do not resolve
+    // JSON Pointer $ref definitions still accept every tool schema.
+    inputSchema: zodToJsonSchema(t.inputSchema, {
+      target: 'jsonSchema7',
+      $refStrategy: 'none',
+    }) as Record<string, unknown>,
+  }));
+}
+
+export function resolveTool(name: string) {
+  const exact = TOOLS.find((t) => t.name === name);
+  if (exact) return exact;
+  if (name.startsWith('bunny.')) {
+    return TOOLS.find((t) => t.name === `bunny_${name.slice('bunny.'.length)}`);
+  }
+  return undefined;
+}
+
 export async function startMcpServer(): Promise<void> {
   const server = new Server(
     { name: 'bunny-tools', version: registry.version },
@@ -46,15 +68,11 @@ export async function startMcpServer(): Promise<void> {
 
   // Tools
   server.setRequestHandler(ListToolsRequestSchema, async () => ({
-    tools: TOOLS.map((t) => ({
-      name: t.name,
-      description: t.description,
-      inputSchema: zodToJsonSchema(t.inputSchema, { target: 'jsonSchema7' }) as Record<string, unknown>,
-    })),
+    tools: getToolDefinitions(),
   }));
 
   server.setRequestHandler(CallToolRequestSchema, async (req) => {
-    const tool = TOOLS.find((t) => t.name === req.params.name);
+    const tool = resolveTool(req.params.name);
     if (!tool) {
       return {
         isError: true,

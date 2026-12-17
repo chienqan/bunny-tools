@@ -113,7 +113,7 @@ The SHA cache lives in `.bunny-state.json` (gitignored) so unchanged files are s
 
 ### MCP tool call
 
-`server.ts` looks up the tool in `TOOLS`, which validates input with zod, calls the same core function as the CLI, and returns JSON. `bunny.run` spawns the CLI itself for anything without a dedicated tool.
+`server.ts` looks up the tool in `TOOLS`, which validates input with zod, calls the same core function as the CLI, and returns JSON. `bunny_run` spawns the CLI itself for anything without a dedicated tool.
 
 ## Configuration files
 

@@ -105,7 +105,7 @@ const DnsRecordDeleteInput = z.object({ zone: Ref, recordId: z.number().int().po
 
 export const TOOLS: ToolDef[] = [
   {
-    name: 'bunny.deploy',
+    name: 'bunny_deploy',
     description:
       '**Recommended for CI/CD.** End-to-end deploy: walks publicDir, diffs vs storage zone, uploads changed files with proper MIME types in parallel, optionally purges CDN. Replaces custom upload scripts. Returns counts and durations.',
     inputSchema: z.object({
@@ -135,7 +135,7 @@ export const TOOLS: ToolDef[] = [
     },
   },
   {
-    name: 'bunny.purge',
+    name: 'bunny_purge',
     description:
       'Purge CDN cache. Pass `urls` (full URLs), and/or `pullZone` (name or id) to purge a whole zone, optionally narrowed by `tag` (Cache-Tag). Returns { ok, failed }.',
     inputSchema: PurgeInput,
@@ -147,7 +147,7 @@ export const TOOLS: ToolDef[] = [
     },
   },
   {
-    name: 'bunny.storage_ls',
+    name: 'bunny_storage_ls',
     description:
       'List storage. Omit `target` to list all storage zones; pass "<zone>" or "<zone>/<path>" to list files. Only the account API key is needed (zone passwords are fetched automatically).',
     inputSchema: StorageLsInput,
@@ -158,7 +158,7 @@ export const TOOLS: ToolDef[] = [
     },
   },
   {
-    name: 'bunny.storage_upload',
+    name: 'bunny_storage_upload',
     description: 'Upload a local file to "<zone>/<path>". A trailing slash keeps the local file name. Returns { zone, path }.',
     inputSchema: StorageUploadInput,
     run: async (raw) => {
@@ -169,7 +169,7 @@ export const TOOLS: ToolDef[] = [
     },
   },
   {
-    name: 'bunny.storage_download',
+    name: 'bunny_storage_download',
     description:
       'Download a file at "<zone>/<path>" to a local path (default: the remote file name in the working directory). Returns { zone, path, local }.',
     inputSchema: StorageDownloadInput,
@@ -181,7 +181,7 @@ export const TOOLS: ToolDef[] = [
     },
   },
   {
-    name: 'bunny.storage_rm',
+    name: 'bunny_storage_rm',
     description: 'Delete a file at "<zone>/<path>", or a whole directory with recursive=true. Zone roots are refused. Returns { deleted }.',
     inputSchema: StorageRmInput,
     run: async (raw) => {
@@ -191,13 +191,13 @@ export const TOOLS: ToolDef[] = [
     },
   },
   {
-    name: 'bunny.storage_zone_list',
+    name: 'bunny_storage_zone_list',
     description: 'List storage zones with id, region, file count, size and replication (passwords stripped).',
     inputSchema: z.object({}),
     run: async () => listStorageZones(),
   },
   {
-    name: 'bunny.storage_zone_create',
+    name: 'bunny_storage_zone_create',
     description: 'Create a storage zone. `region` is a code like ny, la, sg.',
     inputSchema: StorageZoneCreateInput,
     run: async (raw) => {
@@ -206,7 +206,7 @@ export const TOOLS: ToolDef[] = [
     },
   },
   {
-    name: 'bunny.storage_zone_delete',
+    name: 'bunny_storage_zone_delete',
     description: 'Delete a storage zone (name or id) and all its files.',
     inputSchema: StorageZoneRefInput,
     run: async (raw) => {
@@ -217,7 +217,7 @@ export const TOOLS: ToolDef[] = [
     },
   },
   {
-    name: 'bunny.cdn_list',
+    name: 'bunny_cdn_list',
     description:
       'List pull zones (CDN): id, name, origin, enabled, hostnames with SSL state. Pass `full: true` for Bunny\'s raw pull zone objects.',
     inputSchema: CdnListInput,
@@ -228,7 +228,7 @@ export const TOOLS: ToolDef[] = [
     },
   },
   {
-    name: 'bunny.cdn_create',
+    name: 'bunny_cdn_create',
     description: 'Create a pull zone in front of an origin URL.',
     inputSchema: CdnCreateInput,
     run: async (raw) => {
@@ -237,7 +237,7 @@ export const TOOLS: ToolDef[] = [
     },
   },
   {
-    name: 'bunny.cdn_delete',
+    name: 'bunny_cdn_delete',
     description: 'Delete a pull zone (name or id).',
     inputSchema: PullZoneRefInput,
     run: async (raw) => {
@@ -248,7 +248,7 @@ export const TOOLS: ToolDef[] = [
     },
   },
   {
-    name: 'bunny.cdn_hostname_list',
+    name: 'bunny_cdn_hostname_list',
     description: 'List custom hostnames linked to a pull zone (name or id).',
     inputSchema: PullZoneRefInput,
     run: async (raw) => {
@@ -257,7 +257,7 @@ export const TOOLS: ToolDef[] = [
     },
   },
   {
-    name: 'bunny.cdn_hostname_add',
+    name: 'bunny_cdn_hostname_add',
     description:
       'Idempotent state-setter: link hostname + provision Let\'s Encrypt cert + enable ForceSSL (HTTP→HTTPS redirect). Pass `noForceSSL=true` to provision cert without the redirect (re-running with this flag flips ForceSSL OFF if previously on). Returns { ok, hostname, hostnames, hasCertificate, forceSslSet? }.',
     inputSchema: HostnameAddInput,
@@ -295,7 +295,7 @@ export const TOOLS: ToolDef[] = [
     },
   },
   {
-    name: 'bunny.cdn_hostname_remove',
+    name: 'bunny_cdn_hostname_remove',
     description: 'Unlink a custom hostname from a pull zone (name or id). Returns { ok, hostname, hostnames }.',
     inputSchema: HostnameRefInput,
     run: async (raw) => {
@@ -305,7 +305,7 @@ export const TOOLS: ToolDef[] = [
     },
   },
   {
-    name: 'bunny.domain_connect',
+    name: 'bunny_domain_connect',
     description:
       'Atomic Connect Domain: link hostname to a pull zone (name or id), provision Let\'s Encrypt cert (waits up to 90s), optionally create the apex PULLZONE DNS record. Mirrors the Bunny dashboard "Connect Domain" button. Idempotent - safe to re-run. Pass `dnsZone` (domain or id) to also create the DNS record. Returns { ok, hostname, hostnames, hasCertificate, dnsRecordId?, certWaitedMs }.',
     inputSchema: DomainConnectInput,
@@ -332,7 +332,7 @@ export const TOOLS: ToolDef[] = [
     },
   },
   {
-    name: 'bunny.dns_list',
+    name: 'bunny_dns_list',
     description:
       'Without `zone`: DNS zones as { Id, Domain, records }. With `zone` (domain or id): that zone\'s records as { Id, type, name, value, ttl, ... } with type names (A, CNAME, PULLZONE...). Pass `full: true` for Bunny\'s raw objects.',
     inputSchema: DnsListInput,
@@ -347,7 +347,7 @@ export const TOOLS: ToolDef[] = [
     },
   },
   {
-    name: 'bunny.dns_record_add',
+    name: 'bunny_dns_record_add',
     description:
       'Add a DNS record to `zone` (domain or id). Standard types (A/AAAA/CNAME/TXT/MX/SRV/CAA/NS) plus Bunny routing types (REDIRECT/PULLZONE/PTR/SCRIPT). For PULLZONE: pass `pullZone` (name or id) and value+linkName are derived - mirrors the CLI `--pull-zone` convenience. SCRIPT still requires linkName.',
     inputSchema: DnsRecordAddInput,
@@ -378,7 +378,7 @@ export const TOOLS: ToolDef[] = [
     },
   },
   {
-    name: 'bunny.dns_record_delete',
+    name: 'bunny_dns_record_delete',
     description: 'Delete a DNS record by zone (domain or id) + record id.',
     inputSchema: DnsRecordDeleteInput,
     run: async (raw) => {
@@ -388,20 +388,20 @@ export const TOOLS: ToolDef[] = [
     },
   },
   {
-    name: 'bunny.whoami',
+    name: 'bunny_whoami',
     description:
       'Account context: stored credential scopes (masked) and how many storage zones, pull zones and DNS zones the account key reaches. Use first to check that credentials work.',
     inputSchema: z.object({}),
     run: async () => getAccountSummary(),
   },
   {
-    name: 'bunny.manifest',
+    name: 'bunny_manifest',
     description: 'Returns the canonical bunny-tools command registry as JSON. Use this to discover the full CLI surface.',
     inputSchema: z.object({}),
     run: async () => renderRegistryHelpJson(registry),
   },
   {
-    name: 'bunny.init',
+    name: 'bunny_init',
     description:
       'Initialize a bunny.json + store credentials in one call. Non-interactive shape. Use this to bootstrap a project. Returns the result with bunnyJsonPath, storedScopes, features.',
     inputSchema: z.object({
@@ -436,7 +436,7 @@ export const TOOLS: ToolDef[] = [
         })
         .parse(raw);
       const noopAsk = async () => {
-        throw new Error('bunny.init MCP tool is non-interactive; provide all required fields.');
+        throw new Error('bunny_init MCP tool is non-interactive; provide all required fields.');
       };
       const { cwd, force, ...input } = args;
       return runInit(
@@ -452,7 +452,7 @@ export const TOOLS: ToolDef[] = [
     },
   },
   {
-    name: 'bunny.run',
+    name: 'bunny_run',
     description:
       'Escape hatch: run any bunny-tools CLI invocation from the same working directory. Use when no dedicated MCP tool exists. Returns stdout, stderr, exitCode.',
     inputSchema: z.object({
@@ -469,7 +469,7 @@ export const TOOLS: ToolDef[] = [
         })
         .parse(raw);
       // Reject `mcp` to prevent recursive boot.
-      if (args[0] === 'mcp') throw new Error('Refusing to invoke `bunny mcp` via bunny.run.');
+      if (args[0] === 'mcp') throw new Error('Refusing to invoke `bunny mcp` via bunny_run.');
       // Re-spawn the SAME entry point that's running this MCP server. In
       // production builds that's `node dist/cli.js`; in dev (tsx) it's
       // `node --import tsx src/cli.ts`. process.execArgv carries the loader
@@ -489,7 +489,7 @@ export const TOOLS: ToolDef[] = [
         const timer = timeoutMs
           ? setTimeout(() => {
               child.kill('SIGTERM');
-              reject(new Error(`bunny.run timed out after ${timeoutMs}ms`));
+              reject(new Error(`bunny_run timed out after ${timeoutMs}ms`));
             }, timeoutMs)
           : null;
         child.on('exit', (code) => {

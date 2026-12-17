@@ -119,7 +119,7 @@ For agents without a shell, or when the human prefers tools over commands:
 claude mcp add --scope user bunny-tools -- npx -y bunny-tools@latest mcp
 ```
 
-The `--` is required. Tools mirror the commands above (`bunny.whoami`, `bunny.deploy`, `bunny.storage_ls`, `bunny.domain_connect`, ...) and `bunny.run` runs any CLI command. In a shell, prefer the CLI with `--json`: it lets you choose how much output you read.
+The `--` is required. Tools mirror the commands above (`bunny_whoami`, `bunny_deploy`, `bunny_storage_ls`, `bunny_domain_connect`, ...) and `bunny_run` runs any CLI command. In a shell, prefer the CLI with `--json`: it lets you choose how much output you read.
 
 ## 9. Output, errors and safety
 
