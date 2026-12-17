@@ -55,7 +55,7 @@ describe('registry', () => {
     const tools = listMcpTools();
     expect(tools.length).toBeGreaterThan(0);
     for (const t of tools) {
-      expect(t.tool).toMatch(/^bunny\./);
+      expect(t.tool).toMatch(/^bunny_[a-z0-9_]+$/);
       expect(t.name).toBeTruthy();
     }
   });

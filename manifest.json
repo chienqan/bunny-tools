@@ -1,7 +1,7 @@
 {
   "cliName": "bunny-tools",
   "binary": "bunny",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "Bunny.net CLI - storage deploy, CDN purge, full resource management.",
   "commands": [
     {
@@ -44,7 +44,7 @@
         }
       ],
       "mcp": {
-        "tool": "bunny.manifest",
+        "tool": "bunny_manifest",
         "description": "Returns the full bunny-tools registry as JSON."
       }
     },
@@ -183,7 +183,7 @@
         }
       ],
       "mcp": {
-        "tool": "bunny.init",
+        "tool": "bunny_init",
         "description": "Initialize a bunny.json (and creds if not set). Non-interactive shape."
       }
     },
@@ -465,7 +465,7 @@
         }
       ],
       "mcp": {
-        "tool": "bunny.deploy",
+        "tool": "bunny_deploy",
         "description": null
       }
     },
@@ -528,7 +528,7 @@
         }
       ],
       "mcp": {
-        "tool": "bunny.purge",
+        "tool": "bunny_purge",
         "description": null
       }
     },
@@ -587,7 +587,7 @@
         }
       ],
       "mcp": {
-        "tool": "bunny.storage_ls",
+        "tool": "bunny_storage_ls",
         "description": null
       }
     },
@@ -640,7 +640,7 @@
         }
       ],
       "mcp": {
-        "tool": "bunny.storage_upload",
+        "tool": "bunny_storage_upload",
         "description": null
       }
     },
@@ -689,7 +689,7 @@
         }
       ],
       "mcp": {
-        "tool": "bunny.storage_download",
+        "tool": "bunny_storage_download",
         "description": null
       }
     },
@@ -752,7 +752,7 @@
         }
       ],
       "mcp": {
-        "tool": "bunny.storage_rm",
+        "tool": "bunny_storage_rm",
         "description": null
       }
     },
@@ -829,7 +829,7 @@
       ],
       "examples": [],
       "mcp": {
-        "tool": "bunny.storage_zone_list",
+        "tool": "bunny_storage_zone_list",
         "description": null
       }
     },
@@ -906,7 +906,7 @@
         }
       ],
       "mcp": {
-        "tool": "bunny.storage_zone_create",
+        "tool": "bunny_storage_zone_create",
         "description": null
       }
     },
@@ -979,7 +979,7 @@
       ],
       "examples": [],
       "mcp": {
-        "tool": "bunny.storage_zone_delete",
+        "tool": "bunny_storage_zone_delete",
         "description": null
       }
     },
@@ -1002,7 +1002,7 @@
       ],
       "examples": [],
       "mcp": {
-        "tool": "bunny.cdn_list",
+        "tool": "bunny_cdn_list",
         "description": null
       }
     },
@@ -1063,7 +1063,7 @@
         }
       ],
       "mcp": {
-        "tool": "bunny.cdn_create",
+        "tool": "bunny_cdn_create",
         "description": null
       }
     },
@@ -1136,7 +1136,7 @@
       ],
       "examples": [],
       "mcp": {
-        "tool": "bunny.cdn_delete",
+        "tool": "bunny_cdn_delete",
         "description": null
       }
     },
@@ -1274,7 +1274,7 @@
       ],
       "examples": [],
       "mcp": {
-        "tool": "bunny.cdn_hostname_list",
+        "tool": "bunny_cdn_hostname_list",
         "description": null
       }
     },
@@ -1335,7 +1335,7 @@
         }
       ],
       "mcp": {
-        "tool": "bunny.cdn_hostname_add",
+        "tool": "bunny_cdn_hostname_add",
         "description": null
       }
     },
@@ -1379,7 +1379,7 @@
       ],
       "examples": [],
       "mcp": {
-        "tool": "bunny.cdn_hostname_remove",
+        "tool": "bunny_cdn_hostname_remove",
         "description": null
       }
     },
@@ -1460,7 +1460,7 @@
         }
       ],
       "mcp": {
-        "tool": "bunny.domain_connect",
+        "tool": "bunny_domain_connect",
         "description": null
       }
     },
@@ -1603,7 +1603,7 @@
         }
       ],
       "mcp": {
-        "tool": "bunny.dns_list",
+        "tool": "bunny_dns_list",
         "description": null
       }
     },
@@ -1728,7 +1728,7 @@
         }
       ],
       "mcp": {
-        "tool": "bunny.dns_record_add",
+        "tool": "bunny_dns_record_add",
         "description": null
       }
     },
@@ -1813,7 +1813,7 @@
       ],
       "examples": [],
       "mcp": {
-        "tool": "bunny.dns_record_delete",
+        "tool": "bunny_dns_record_delete",
         "description": null
       }
     },
@@ -2348,7 +2348,7 @@
         }
       ],
       "mcp": {
-        "tool": "bunny.whoami",
+        "tool": "bunny_whoami",
         "description": null
       }
     },

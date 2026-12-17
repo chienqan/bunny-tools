@@ -2,7 +2,7 @@
 
 Bunny.net CLI - storage deploy, CDN purge, full resource management.
 
-**Binary:** `bunny`  |  **Version:** 0.2.5  |  **Active commands:** 55/56
+**Binary:** `bunny`  |  **Version:** 0.2.6  |  **Active commands:** 55/56
 
 <!-- HANDCURATED:START -->
 
@@ -71,7 +71,7 @@ Rule: `commands/` and `mcp/` call `core/`, never `api/` (ESLint enforced). Full 
 
 ## MCP usage
 
-`bunny mcp` boots an MCP stdio server whose tools mirror the CLI (`bunny.storage_ls`, `bunny.cdn_hostname_add`, `bunny.dns_record_add`, ...) plus `bunny.run` as an escape hatch for any CLI invocation. Install for Claude Code with:
+`bunny mcp` boots an MCP stdio server whose tools mirror the CLI (`bunny_storage_ls`, `bunny_cdn_hostname_add`, `bunny_dns_record_add`, ...) plus `bunny_run` as an escape hatch for any CLI invocation. Install for Claude Code with:
 
 ```bash
 claude mcp add bunny-tools -- npx -y bunny-tools mcp
@@ -85,14 +85,14 @@ claude mcp add bunny-tools -- npx -y bunny-tools mcp
 
 Setup, deploy, purge and discovery.
 
-- `bunny manifest` — Print the bunny-tools command registry as JSON. _mcp: `bunny.manifest`_
-- `bunny init [dir]` — Initialize bunny.json + creds. Auth → feature multi-select → per-feature config. _mcp: `bunny.init`_
+- `bunny manifest` — Print the bunny-tools command registry as JSON. _mcp: `bunny_manifest`_
+- `bunny init [dir]` — Initialize bunny.json + creds. Auth → feature multi-select → per-feature config. _mcp: `bunny_init`_
 - `bunny use [alias]` — Switch active alias from .bunnyrc; with no arg, list aliases.
-- `bunny deploy` — Sync public dir to storage zone and purge CDN cache. _mcp: `bunny.deploy`_
-- `bunny purge [urls...]` — Purge CDN cache: URLs, a whole pull zone, or one Cache-Tag. _mcp: `bunny.purge`_
+- `bunny deploy` — Sync public dir to storage zone and purge CDN cache. _mcp: `bunny_deploy`_
+- `bunny purge [urls...]` — Purge CDN cache: URLs, a whole pull zone, or one Cache-Tag. _mcp: `bunny_purge`_
 - `bunny update` — Self-update bunny-tools to the latest version on npm.
 - `bunny mcp` — Boot the bunny-tools MCP stdio server (for AI agents).
-- `bunny whoami` — Show the current account context (stored credentials + reachable zone counts). _mcp: `bunny.whoami`_
+- `bunny whoami` — Show the current account context (stored credentials + reachable zone counts). _mcp: `bunny_whoami`_
 - `bunny docs [topic]` — Open Bunny.net docs in the browser. Optional [topic] for direct deep links.
 
 ### `bunny configure`
@@ -108,38 +108,38 @@ Store your Bunny API key and manage credential profiles.
 
 Files in storage zones, addressed as <zone>/<path> (ls/upload/download/rm/sync).
 
-- `bunny storage ls [target]` (alias: list) — List storage zones (no argument) or files at <zone>/<path>. _mcp: `bunny.storage_ls`_
-- `bunny storage upload <local> <target>` — Upload a local file to <zone>/<path>. _mcp: `bunny.storage_upload`_
-- `bunny storage download <target> [local]` — Download <zone>/<path> to a local file. _mcp: `bunny.storage_download`_
-- `bunny storage rm <target>` (alias: delete) — Delete a file (or a directory with -r) at <zone>/<path>. _mcp: `bunny.storage_rm`_
+- `bunny storage ls [target]` (alias: list) — List storage zones (no argument) or files at <zone>/<path>. _mcp: `bunny_storage_ls`_
+- `bunny storage upload <local> <target>` — Upload a local file to <zone>/<path>. _mcp: `bunny_storage_upload`_
+- `bunny storage download <target> [local]` — Download <zone>/<path> to a local file. _mcp: `bunny_storage_download`_
+- `bunny storage rm <target>` (alias: delete) — Delete a file (or a directory with -r) at <zone>/<path>. _mcp: `bunny_storage_rm`_
 - `bunny storage sync <local> <target>` — Upload a local directory to <zone>[/<path>] (upload-only, no CDN purge).
-- `bunny storage zone list` (alias: ls) — List storage zones with id, region, size and replication. _mcp: `bunny.storage_zone_list`_
+- `bunny storage zone list` (alias: ls) — List storage zones with id, region, size and replication. _mcp: `bunny_storage_zone_list`_
 - `bunny storage zone get <zone>` — Show one storage zone as JSON (passwords stripped).
-- `bunny storage zone create <name>` — Create a storage zone. _mcp: `bunny.storage_zone_create`_
+- `bunny storage zone create <name>` — Create a storage zone. _mcp: `bunny_storage_zone_create`_
 - `bunny storage zone update <zone>` — Update a storage zone with a raw JSON body.
-- `bunny storage zone delete <zone>` (alias: rm) — Delete a storage zone and all its files. _mcp: `bunny.storage_zone_delete`_
+- `bunny storage zone delete <zone>` (alias: rm) — Delete a storage zone and all its files. _mcp: `bunny_storage_zone_delete`_
 
 ### `bunny cdn`
 
 Pull zones (CDN): create/list/delete, edge rules, custom hostnames.
 
-- `bunny cdn list` (alias: ls) — List pull zones. _mcp: `bunny.cdn_list`_
+- `bunny cdn list` (alias: ls) — List pull zones. _mcp: `bunny_cdn_list`_
 - `bunny cdn get <pullZone>` — Show one pull zone as JSON.
-- `bunny cdn create <name>` — Create a pull zone in front of an origin URL. _mcp: `bunny.cdn_create`_
+- `bunny cdn create <name>` — Create a pull zone in front of an origin URL. _mcp: `bunny_cdn_create`_
 - `bunny cdn update <pullZone>` — Update a pull zone with a raw JSON body.
-- `bunny cdn delete <pullZone>` (alias: rm) — Delete a pull zone. _mcp: `bunny.cdn_delete`_
+- `bunny cdn delete <pullZone>` (alias: rm) — Delete a pull zone. _mcp: `bunny_cdn_delete`_
 - `bunny cdn rule list <pullZone>` (alias: ls) — List edge rules on a pull zone.
 - `bunny cdn rule add <pullZone>` — Add or update an edge rule (raw JSON rule; include Guid to update).
 - `bunny cdn rule delete <pullZone> <guid>` (alias: rm) — Delete an edge rule by Guid.
-- `bunny cdn hostname list <pullZone>` (alias: ls) — List custom hostnames linked to a pull zone. _mcp: `bunny.cdn_hostname_list`_
-- `bunny cdn hostname add <pullZone> <hostname>` — Link a hostname, provision a Let's Encrypt cert and enable ForceSSL. Idempotent. _mcp: `bunny.cdn_hostname_add`_
-- `bunny cdn hostname remove <pullZone> <hostname>` (alias: rm) — Unlink a custom hostname from a pull zone. _mcp: `bunny.cdn_hostname_remove`_
+- `bunny cdn hostname list <pullZone>` (alias: ls) — List custom hostnames linked to a pull zone. _mcp: `bunny_cdn_hostname_list`_
+- `bunny cdn hostname add <pullZone> <hostname>` — Link a hostname, provision a Let's Encrypt cert and enable ForceSSL. Idempotent. _mcp: `bunny_cdn_hostname_add`_
+- `bunny cdn hostname remove <pullZone> <hostname>` (alias: rm) — Unlink a custom hostname from a pull zone. _mcp: `bunny_cdn_hostname_remove`_
 
 ### `bunny domain`
 
 Connect a domain to a pull zone in one step.
 
-- `bunny domain connect <pullZone> <hostname>` — One step: link hostname + cert + optional apex PULLZONE DNS record. Idempotent. _mcp: `bunny.domain_connect`_
+- `bunny domain connect <pullZone> <hostname>` — One step: link hostname + cert + optional apex PULLZONE DNS record. Idempotent. _mcp: `bunny_domain_connect`_
 
 ### `bunny dns`
 
@@ -149,10 +149,10 @@ DNS zones (by domain) and their records.
 - `bunny dns get <zone>` — Show one DNS zone (with records) as JSON.
 - `bunny dns create <domain>` — Create a DNS zone for a domain.
 - `bunny dns delete <zone>` (alias: rm) — Delete a DNS zone and all its records.
-- `bunny dns record list <zone>` (alias: ls) — List records in a DNS zone. _mcp: `bunny.dns_list`_
-- `bunny dns record add <zone> <type> <name> [value]` — Add a DNS record (A, AAAA, CNAME, TXT, MX, REDIRECT, PULLZONE, SRV, CAA, PTR, SCRIPT, NS). _mcp: `bunny.dns_record_add`_
+- `bunny dns record list <zone>` (alias: ls) — List records in a DNS zone. _mcp: `bunny_dns_list`_
+- `bunny dns record add <zone> <type> <name> [value]` — Add a DNS record (A, AAAA, CNAME, TXT, MX, REDIRECT, PULLZONE, SRV, CAA, PTR, SCRIPT, NS). _mcp: `bunny_dns_record_add`_
 - `bunny dns record update <zone> <recordId>` — Update a DNS record with a raw JSON body.
-- `bunny dns record delete <zone> <recordId>` (alias: rm) — Delete a DNS record. _mcp: `bunny.dns_record_delete`_
+- `bunny dns record delete <zone> <recordId>` (alias: rm) — Delete a DNS record. _mcp: `bunny_dns_record_delete`_
 
 ### `bunny stream`
 
